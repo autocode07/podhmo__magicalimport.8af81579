@@ -1,0 +1,15 @@
+0.3
+
+- ns option in import_symbol
+
+0.2.1
+
+- here option is supported
+
+0.2
+
+- python2 support
+
+0.1
+
+- first release
