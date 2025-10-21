@@ -11,7 +11,6 @@ def expose_all_members(module, globals_=None, _depth=2):
 
 def expose_members(module, members, globals_=None, _depth=1):
     if globals_ is None:
-        frame = sys._getframe(_depth)
         globals_ = frame.f_globals
     globals_.update({k: module.__dict__[k] for k in members})
     return globals_
