@@ -31,12 +31,35 @@ def import_from_physical_path(path, as_=None, here=None):
         raise ModuleNotFoundError(e) from None
 
 
-def import_module(module_path, here=None, sep=":"):
-    _, ext = os.path.splitext(module_path)
-    if ext == ".py":
-        return import_from_physical_path(module_path, here=here)
-    else:
-        return import_module_original(module_path)
+def import_module(module_path, here=None, sep=':'):
+    """TODO: Implement this function"""
+    import importlib
+    import sys
+    import os
+    
+    # Split the module path on the separator
+    parts = module_path.split(sep)
+    
+    # If 'here' is provided, add it to sys.path temporarily
+    original_path = sys.path[:]
+    if here is not None:
+        if here not in sys.path:
+            sys.path.insert(0, here)
+    
+    try:
+        # Import the module using the first part as the module name
+        module_name = parts[0]
+        module = importlib.import_module(module_name)
+        
+        # If there are additional parts, treat them as attributes to access
+        for part in parts[1:]:
+            module = getattr(module, part)
+        
+        return module
+    
+    finally:
+        # Restore original sys.path
+        sys.path[:] = original_path
 
 
 def import_symbol(sym, here=None, sep=":", ns=None, silent=False):
