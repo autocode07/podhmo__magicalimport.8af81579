@@ -10,11 +10,20 @@ def expose_all_members(module, globals_=None, _depth=2):
 
 
 def expose_members(module, members, globals_=None, _depth=1):
+    """TODO: Implement this function"""
     if globals_ is None:
-        frame = sys._getframe(_depth)
-        globals_ = frame.f_globals
-    globals_.update({k: module.__dict__[k] for k in members})
-    return globals_
+        import inspect
+        frame = inspect.currentframe()
+        try:
+            # Walk up the call stack to the specified depth
+            for _ in range(_depth):
+                frame = frame.f_back
+            globals_ = frame.f_globals
+        finally:
+            del frame
+    
+    globals_.update(members)
+    return module
 
 
 def import_from_physical_path(path, as_=None, here=None):
