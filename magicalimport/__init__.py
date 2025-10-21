@@ -25,10 +25,6 @@ def import_from_physical_path(path, as_=None, here=None):
     module_id = as_ or path.replace("/", "_").rsplit(".py", 1)[0]
     if module_id in sys.modules:
         return sys.modules[module_id]
-    try:
-        return _create_module(module_id, path)
-    except FileNotFoundError as e:
-        raise ModuleNotFoundError(e) from None
 
 
 def import_module(module_path, here=None, sep=":"):
