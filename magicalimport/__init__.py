@@ -46,8 +46,6 @@ def import_symbol(sym, here=None, sep=":", ns=None, silent=False):
     try:
         module = import_module(module_path, here=here, sep=sep)
     except ImportError as e:  # ModuleNotFoundError is subclass of ImportError
-        if not silent:
-            sys.stderr.write("could not import {!r}\n{}\n".format(sym, e))
         raise
     try:
         return getattr(module, fn_name)
