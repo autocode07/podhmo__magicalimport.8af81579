@@ -11,11 +11,8 @@ try:
     from importlib.util import module_from_spec
 
     def _create_module(module_id, path):
-        spec = spec_from_file_location(module_id, path)
-        module = module_from_spec(spec)
-        spec.loader.exec_module(module)
-        sys.modules[module_id] = module
-        return module
+        """TODO: Implement this function"""
+        pass
 
 except ImportError:
     try:
@@ -41,8 +38,12 @@ except ImportError:
                 class FileLoader:
                     load_module = object()
 
-                ns["FileLoader"] = FileLoader
-
+                def _create_module(module_id, path):
+                    """TODO: Implement this function"""
+                    spec = spec_from_file_location(module_id, path)
+                    module = module_from_spec(spec)
+                    spec.loader.exec_module(module)
+                    return module
                 class _NamespaceLoader:
                     load_module = object()
                     module_repr = object()
